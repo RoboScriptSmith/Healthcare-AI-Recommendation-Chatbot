@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "conditions": [
+    {
+      "id": "viral_uri",
+      "title": "Common Viral Upper Respiratory Symptoms",
+      "specialty": "General Practice",
+      "keywords": [
+        "runny nose",
+        "sore throat",
+        "sneezing",
+        "mild cough",
+        "congestion",
+        "cold"
+      ],
+      "summary": "Mild upper respiratory discomfort often resolves with rest, hydration, and symptom relief.",
+      "self_care": [
+        "Stay well hydrated with water, warm broth, or herbal tea.",
+        "Rest adequately and consider saline nasal spray or warm saltwater gargles for throat discomfort.",
+        "Use a cool-mist humidifier to ease nasal congestion."
+      ],
+      "seek_care_when": [
+        "Fever stays above 102 F (38.9 C) or lasts longer than 3 days.",
+        "Shortness of breath, wheezing, or chest pain develops.",
+        "Symptoms worsen after initial improvement."
+      ]
+    },
+    {
+      "id": "seasonal_allergy",
+      "title": "Seasonal Allergic Rhinitis",
+      "specialty": "Allergy & Immunology",
+      "keywords": [
+        "itchy eyes",
+        "sneezing",
+        "pollen",
+        "allergies",
+        "watery eyes",
+        "sinus pressure"
+      ],
+      "summary": "Environmental triggers such as pollen or dust can cause nasal and eye irritation.",
+      "self_care": [
+        "Limit outdoor exposure during high-pollen mornings and keep windows closed.",
+        "Rinse nasal passages with sterile saline solution after outdoor activity.",
+        "Discuss over-the-counter non-sedating antihistamines with a pharmacist."
+      ],
+      "seek_care_when": [
+        "Symptoms interfere with sleep or daily activities despite over-the-counter care.",
+        "Persistent wheezing or asthma-like chest tightness occurs."
+      ]
+    },
+    {
+      "id": "tension_headache",
+      "title": "Tension-Type Headache",
+      "specialty": "Neurology",
+      "keywords": [
+        "headache",
+        "tight forehead",
+        "neck tension",
+        "eye strain",
+        "stress headache"
+      ],
+      "summary": "Band-like head pressure is commonly linked to stress, dehydration, posture, or screen fatigue.",
+      "self_care": [
+        "Drink a full glass of water and step away from bright screens for 15-20 minutes.",
+        "Apply a warm compress to tight neck/shoulder muscles or a cool cloth to the forehead.",
+        "Practice gentle neck stretches and maintain consistent sleep hours."
+      ],
+      "seek_care_when": [
+        "Sudden, explosive 'worst headache of your life' pain occurs (seek emergency care).",
+        "Headache follows head trauma or comes with fever, stiff neck, confusion, or vision loss."
+      ]
+    },
+    {
+      "id": "migraine_episode",
+      "title": "Migraine-Pattern Headache",
+      "specialty": "Neurology",
+      "keywords": [
+        "migraine",
+        "throbbing headache",
+        "light sensitivity",
+        "nausea",
+        "aura"
+      ],
+      "summary": "Throbbing one-sided headache often accompanied by photophobia or nausea.",
+      "self_care": [
+        "Rest in a quiet, darkened room and apply a cool compress.",
+        "Sip water slowly and keep a headache trigger log (sleep, meals, stress).",
+        "Review preventive or targeted treatment options with a physician if attacks recur."
+      ],
+      "seek_care_when": [
+        "Headaches increase in frequency or require frequent acute medication.",
+        "Weakness, numbness, slurred speech, or sudden neurological changes occur."
+      ]
+    },
+    {
+      "id": "acute_gastritis",
+      "title": "Mild Indigestion / Gastric Irritation",
+      "specialty": "Gastroenterology",
+      "keywords": [
+        "acidity",
+        "heartburn",
+        "stomach upset",
+        "bloating",
+        "indigestion",
+        "nausea"
+      ],
+      "summary": "Upper abdominal burning or fullness may relate to dietary triggers, reflux, or stress.",
+      "self_care": [
+        "Eat smaller, blander meals and avoid spicy, greasy, acidic foods or caffeine temporarily.",
+        "Stay upright for at least 2-3 hours after eating.",
+        "Stay hydrated with small sips of water."
+      ],
+      "seek_care_when": [
+        "Pain is severe, persistent, or radiates to the jaw, arm, or back.",
+        "Vomiting blood, black stools, unexplained weight loss, or trouble swallowing appears."
+      ]
+    },
+    {
+      "id": "mild_dehydration",
+      "title": "Fluid Depletion & Mild Dehydration",
+      "specialty": "General Practice",
+      "keywords": [
+        "dehydration",
+        "dry mouth",
+        "dizziness",
+        "fatigue",
+        "dark urine",
+        "heat exhaustion"
+      ],
+      "summary": "Inadequate fluid and electrolyte intake can cause fatigue, dry mouth, and lightheadedness.",
+      "self_care": [
+        "Rehydrate gradually with water or an oral rehydration electrolyte solution.",
+        "Move to a cool, shaded area and rest if symptoms followed heat exposure.",
+        "Avoid alcohol and high-caffeine drinks until hydration normalizes."
+      ],
+      "seek_care_when": [
+        "Inability to keep fluids down due to persistent vomiting.",
+        "Confusion, fainting, rapid heartbeat, or minimal urination over 8+ hours occurs."
+      ]
+    },
+    {
+      "id": "muscle_strain",
+      "title": "Mild Musculoskeletal Strain",
+      "specialty": "Orthopedics & Sports Medicine",
+      "keywords": [
+        "muscle pain",
+        "sprain",
+        "back ache",
+        "ankle twist",
+        "soreness",
+        "strain"
+      ],
+      "summary": "Overuse or minor soft-tissue stretching typically improves with brief rest and gentle recovery.",
+      "self_care": [
+        "Protect and rest the strained area for the first 24-48 hours.",
+        "Apply a wrapped ice pack for 15-20 minutes at a time during early swelling.",
+        "Elevate the limb if swollen and reintroduce gentle range-of-motion gradually."
+      ],
+      "seek_care_when": [
+        "Inability to bear weight, visible joint deformity, or numbness/tingling.",
+        "Pain fails to improve after 5-7 days of conservative care."
+      ]
+    },
+    {
+      "id": "sleep_hygiene",
+      "title": "Short-Term Sleep Disturbance",
+      "specialty": "Sleep Medicine",
+      "keywords": [
+        "insomnia",
+        "trouble sleeping",
+        "poor sleep",
+        "waking up tired",
+        "sleep schedule"
+      ],
+      "summary": "Irregular schedules, late caffeine, or stress frequently disrupt sleep onset and quality.",
+      "self_care": [
+        "Keep a fixed wake-up time daily and dim bright screens 45-60 minutes before bed.",
+        "Avoid caffeine within 8 hours of bedtime and keep the bedroom cool and quiet.",
+        "Use a brief wind-down routine such as breathing exercises or light reading."
+      ],
+      "seek_care_when": [
+        "Sleep difficulties persist beyond 3-4 weeks and impair daytime functioning.",
+        "Loud snoring with gasping pauses or severe daytime sleepiness is present."
+      ]
+    },
+    {
+      "id": "skin_irritation",
+      "title": "Mild Contact Dermatitis / Dry Skin",
+      "specialty": "Dermatology",
+      "keywords": [
+        "skin rash",
+        "itching",
+        "dry skin",
+        "redness",
+        "eczema",
+        "hives"
+      ],
+      "summary": "Localized skin irritation often follows new soaps, detergents, dry air, or mild allergens.",
+      "self_care": [
+        "Wash gently with lukewarm water and switch to fragrance-free cleansers and moisturizers.",
+        "Avoid scratching; use a cool damp cloth to calm itching.",
+        "Discontinue any suspected new cosmetic, lotion, or detergent."
+      ],
+      "seek_care_when": [
+        "Rash spreads rapidly, blisters, oozes pus, or comes with fever.",
+        "Facial swelling, lip swelling, or trouble breathing occurs (seek emergency care immediately)."
+      ]
+    }
+  ]
+}
