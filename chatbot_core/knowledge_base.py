@@ -65,3 +65,42 @@ class KnowledgeBase:
 
         scored.sort(key=lambda item: item.score, reverse=True)
         return scored[:limit]
+
+
+    def get_by_id(self, condition_id: str) -> Optional[ConditionMatch]:
+        """Retrieve a single condition entry by its identifier."""
+        for entry in self._conditions:
+            if entry.get("id") == condition_id:
+                return ConditionMatch(
+                    condition_id=entry["id"],
+                    title=entry.get("title", ""),
+                    specialty=entry.get("specialty", "General Practice"),
+                    score=1.0,
+                    self_care_steps=list(entry.get("self_care", [])),
+                    seek_care_when=list(entry.get("seek_care_when", [])),
+                )
+        return None
+
+    def list_specialties(self) -> List[str]:
+        """Return sorted distinct medical specialties represented in the knowledge base."""
+        return sorted({entry.get("specialty", "General Practice") for entry in self._conditions})
+
+    def filter_by_specialty(self, specialty: str) -> List[ConditionMatch]:
+        """Return all knowledge base entries matching a medical specialty."""
+        target = (specialty or "").strip().lower()
+        if not target:
+            return []
+        matches = []
+        for entry in self._conditions:
+            if entry.get("specialty", "").lower() == target:
+                matches.append(
+                    ConditionMatch(
+                        condition_id=entry["id"],
+                        title=entry.get("title", ""),
+                        specialty=entry.get("specialty", "General Practice"),
+                        score=1.0,
+                        self_care_steps=list(entry.get("self_care", [])),
+                        seek_care_when=list(entry.get("seek_care_when", [])),
+                    )
+                )
+        return matches
