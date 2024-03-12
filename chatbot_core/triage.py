@@ -22,3 +22,27 @@ EMERGENCY_RED_FLAGS: Dict[str, Tuple[str, str]] = {
     "swelling of face": ("Emergency Medicine / Allergy", "Possible anaphylactic airway risk."),
     "throat swelling": ("Emergency Medicine / Allergy", "Possible anaphylactic airway risk."),
 }
+
+
+URGENT_PATTERNS: Dict[str, str] = {
+    "high fever": "General Practice / Urgent Care",
+    "persistent fever": "General Practice / Urgent Care",
+    "severe abdominal pain": "Gastroenterology / Urgent Care",
+    "blood in stool": "Gastroenterology",
+    "vomiting blood": "Gastroenterology / Urgent Care",
+    "fainting": "Cardiology / Urgent Care",
+    "blurred vision": "Ophthalmology / Neurology",
+    "stiff neck": "Neurology / Urgent Care",
+    "rapid heartbeat": "Cardiology",
+}
+
+SPECIALTY_KEYWORDS: Dict[str, Tuple[str, ...]] = {
+    "Cardiology": ("heart", "palpitation", "blood pressure", "hypertension"),
+    "Neurology": ("headache", "migraine", "dizzy", "dizziness", "numbness", "tingling"),
+    "Gastroenterology": ("stomach", "acidity", "heartburn", "nausea", "bloating", "diarrhea", "reflux"),
+    "Dermatology": ("rash", "itch", "itching", "eczema", "hives", "skin"),
+    "Orthopedics & Sports Medicine": ("joint", "knee", "back pain", "sprain", "strain", "ankle"),
+    "Pulmonology": ("cough", "wheezing", "asthma", "phlegm"),
+    "Sleep Medicine": ("insomnia", "sleep", "snoring"),
+    "Allergy & Immunology": ("allergy", "allergies", "pollen", "itchy eyes", "sneezing"),
+}
