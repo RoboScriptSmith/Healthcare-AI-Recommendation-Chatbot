@@ -91,3 +91,54 @@ class ChatHistoryStore:
             )
             for row in rows
         ]
+
+
+    def record_feedback(self, session_id: str, helpful: bool, comment: str = "") -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO feedback (session_id, helpful, comment, created_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (session_id, 1 if helpful else 0, comment.strip(), _utc_now_iso()),
+            )
+
+    def get_session_summary(self, session_id: str) -> Optional[ChatSessionSummary]:
+        urgency_rank = {"emergency": 4, "urgent": 3, "routine": 2, "self_care": 1}
+        with self._connect() as conn:
+            msg_rows = conn.execute(
+                "SELECT urgency, created_at FROM messages WHERE session_id = ? ORDER BY id DESC",
+                (session_id,),
+            ).fetchall()
+            if not msg_rows:
+                return None
+            fb_row = conn.execute(
+                """
+                SELECT
+                    COALESCE(SUM(CASE WHEN helpful = 1 THEN 1 ELSE 0 END), 0) AS helpful_count,
+                    COALESCE(SUM(CASE WHEN helpful = 0 THEN 1 ELSE 0 END), 0) AS unhelpful_count
+                FROM feedback
+                WHERE session_id = ?
+                """,
+                (session_id,),
+            ).fetchone()
+
+        highest = "self_care"
+        for row in msg_rows:
+            urg = row["urgency"] or "self_care"
+            if urgency_rank.get(urg, 0) > urgency_rank.get(highest, 0):
+                highest = urg
+
+        return ChatSessionSummary(
+            session_id=session_id,
+            message_count=len(msg_rows),
+            highest_urgency=highest,
+            helpful_count=int(fb_row["helpful_count"]),
+            unhelpful_count=int(fb_row["unhelpful_count"]),
+            updated_at=msg_rows[0]["created_at"],
+        )
+
+    def clear_session(self, session_id: str) -> None:
+        with self._connect() as conn:
+            conn.execute("DELETE FROM messages WHERE session_id = ?", (session_id,))
+            conn.execute("DELETE FROM feedback WHERE session_id = ?", (session_id,))
