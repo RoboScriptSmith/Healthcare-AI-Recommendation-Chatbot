@@ -13,6 +13,7 @@ from chatbot_core.models import (
 )
 from chatbot_core.prompts import MedicalPromptBuilder
 from chatbot_core.safety import MEDICAL_DISCLAIMER, SafetyGuardrails
+from chatbot_core.service import HealthcareChatbotService
 from chatbot_core.storage import ChatHistoryStore
 from chatbot_core.triage import SymptomTriageEngine
 
@@ -24,6 +25,7 @@ __all__ = [
     "ChatSessionSummary",
     "ConditionMatch",
     "GeminiMedicalClient",
+    "HealthcareChatbotService",
     "KnowledgeBase",
     "MEDICAL_DISCLAIMER",
     "MedicalPromptBuilder",
