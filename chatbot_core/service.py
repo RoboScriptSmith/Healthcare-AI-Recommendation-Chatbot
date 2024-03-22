@@ -77,3 +77,13 @@ class HealthcareChatbotService:
             model_used=model_used,
             safety_notices=notices,
         )
+
+
+    def get_history(self, session_id: str, limit: int = 50):
+        return self.store.get_messages(session_id=session_id, limit=limit)
+
+    def submit_feedback(self, session_id: str, helpful: bool, comment: str = "") -> None:
+        self.store.record_feedback(session_id=session_id, helpful=helpful, comment=comment)
+
+    def get_summary(self, session_id: str):
+        return self.store.get_session_summary(session_id=session_id)
