@@ -68,6 +68,15 @@ def main() -> None:
             with st.chat_message("assistant"):
                 render_urgency_banner(reply.triage.urgency, reply.triage.recommended_specialty)
                 st.markdown(reply.reply_text)
+                col1, col2 = st.columns(2)
+                with col1:
+                    if st.button("Helpful", key=f"up_{len(service.get_history(st.session_state['session_id']))}"):
+                        service.submit_feedback(st.session_state["session_id"], helpful=True)
+                        st.toast("Feedback saved")
+                with col2:
+                    if st.button("Needs Improvement", key=f"down_{len(service.get_history(st.session_state['session_id']))}"):
+                        service.submit_feedback(st.session_state["session_id"], helpful=False)
+                        st.toast("Feedback saved")
                 if reply.matched_conditions:
                     with st.expander("Matched Wellness Guidance"):
                         for cond in reply.matched_conditions:
