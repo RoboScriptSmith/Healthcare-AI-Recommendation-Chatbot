@@ -36,6 +36,25 @@ def main() -> None:
         st.session_state["session_id"] = str(uuid.uuid4())[:8]
 
     service = get_service()
+    with st.sidebar:
+        st.subheader("Session Controls")
+        st.caption(f"Mode: {'Gemini API' if service.settings.has_api_key else 'Offline Guidance Fallback'}")
+        specialty_filter = st.selectbox("Browse Specialty", ["All"] + service.kb.list_specialties())
+        if specialty_filter != "All":
+            for item in service.kb.filter_by_specialty(specialty_filter):
+                st.write(f"• {item.title}")
+        if st.button("Clear Conversation"):
+            service.store.clear_session(st.session_state["session_id"])
+            st.rerun()
+        summary = service.get_summary(st.session_state["session_id"])
+        if summary:
+            st.metric("Turns Logged", summary.message_count)
+            st.download_button(
+                "Export Transcript (JSON)",
+                data=str([m.__dict__ for m in service.get_history(st.session_state["session_id"])]),
+                file_name=f"chat_{st.session_state['session_id']}.json",
+                mime="application/json",
+            )
     for msg in service.get_history(st.session_state["session_id"]):
         with st.chat_message(msg.role):
             st.markdown(msg.content)
