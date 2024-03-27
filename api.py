@@ -45,3 +45,60 @@ def list_conditions(specialty: str = ""):
         items = [asdict(item) for sp in _kb.list_specialties() for item in _kb.filter_by_specialty(sp)]
         return {"count": len(items), "conditions": items}
     return {"count": len(items), "conditions": [asdict(item) for item in items]}
+
+
+
+class TriageRequest(BaseModel):
+    symptoms: str = Field(..., min_length=2, max_length=2500)
+
+
+class ChatRequest(BaseModel):
+    session_id: str = Field(default="default-session", min_length=1, max_length=128)
+    message: str = Field(..., min_length=2, max_length=2500)
+
+
+class FeedbackRequest(BaseModel):
+    session_id: str = Field(..., min_length=1, max_length=128)
+    helpful: bool
+    comment: str = Field(default="", max_length=500)
+
+
+@app.post("/api/v1/triage")
+def run_triage(payload: TriageRequest):
+    result = get_service().triage.assess(payload.symptoms)
+    return asdict(result)
+
+
+@app.post("/api/v1/chat")
+def chat_endpoint(payload: ChatRequest):
+    reply = get_service().ask(session_id=payload.session_id, user_query=payload.message)
+    return {
+        "session_id": reply.session_id,
+        "reply_text": reply.reply_text,
+        "model_used": reply.model_used,
+        "triage": asdict(reply.triage),
+        "matched_conditions": [asdict(c) for c in reply.matched_conditions],
+        "safety_notices": reply.safety_notices,
+    }
+
+
+@app.get("/api/v1/sessions/{session_id}")
+def get_session(session_id: str):
+    svc = get_service()
+    history = svc.get_history(session_id)
+    summary = svc.get_summary(session_id)
+    return {
+        "session_id": session_id,
+        "summary": asdict(summary) if summary else None,
+        "messages": [asdict(m) for m in history],
+    }
+
+
+@app.post("/api/v1/feedback")
+def record_feedback(payload: FeedbackRequest):
+    get_service().submit_feedback(
+        session_id=payload.session_id,
+        helpful=payload.helpful,
+        comment=payload.comment,
+    )
+    return {"status": "recorded", "session_id": payload.session_id}
