@@ -2,7 +2,7 @@
 
 from dataclasses import asdict
 from typing import Optional
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from chatbot_core.knowledge_base import KnowledgeBase
@@ -71,7 +71,10 @@ def run_triage(payload: TriageRequest):
 
 @app.post("/api/v1/chat")
 def chat_endpoint(payload: ChatRequest):
-    reply = get_service().ask(session_id=payload.session_id, user_query=payload.message)
+    try:
+        reply = get_service().ask(session_id=payload.session_id, user_query=payload.message)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {
         "session_id": reply.session_id,
         "reply_text": reply.reply_text,
