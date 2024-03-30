@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-ai-recommendation-chatbot"
+version = "1.0.0"
+description = "Clinical-safety-aware medical guidance and symptom recommendation chatbot built with Gemini, FastAPI, and Streamlit."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "streamlit>=1.32.0",
+    "google-generativeai>=0.4.1",
+    "pydantic>=2.6.0",
+    "python-dotenv>=1.0.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
