@@ -11,6 +11,8 @@ EMERGENCY_RED_FLAGS: Dict[str, Tuple[str, str]] = {
     "shortness of breath": ("Emergency Medicine / Pulmonology", "Acute breathing difficulty requires immediate assessment."),
     "difficulty breathing": ("Emergency Medicine / Pulmonology", "Airway or respiratory distress is an emergency sign."),
     "can't breathe": ("Emergency Medicine / Pulmonology", "Inability to breathe requires immediate emergency care."),
+    "cannot breathe": ("Emergency Medicine / Pulmonology", "Inability to breathe requires immediate emergency care."),
+    "crushing chest": ("Cardiology / Emergency Medicine", "Crushing chest pressure requires immediate cardiac evaluation."),
     "slurred speech": ("Emergency Medicine / Neurology", "Possible acute stroke symptom."),
     "facial droop": ("Emergency Medicine / Neurology", "Possible acute stroke symptom."),
     "one-sided weakness": ("Emergency Medicine / Neurology", "Possible neurological emergency."),
