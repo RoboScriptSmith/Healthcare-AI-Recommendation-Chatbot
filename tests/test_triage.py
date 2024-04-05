@@ -30,5 +30,12 @@ class TestSymptomTriageEngine(unittest.TestCase):
         self.assertEqual(result.recommended_specialty, "General Practice")
 
 
+    def test_cannot_breathe_and_crushing_chest_phrases(self):
+        res1 = self.engine.assess("I feel crushing chest pressure right now")
+        res2 = self.engine.assess("Patient cannot breathe properly")
+        self.assertEqual(res1.urgency, UrgencyLevel.EMERGENCY)
+        self.assertEqual(res2.urgency, UrgencyLevel.EMERGENCY)
+
+
 if __name__ == "__main__":
     unittest.main()
