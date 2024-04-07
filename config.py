@@ -52,3 +52,5 @@ def load_settings() -> AppSettings:
         log_level=os.getenv("LOG_LEVEL", "INFO").strip().upper() or "INFO",
         triage_strict_mode=_parse_bool(os.getenv("TRIAGE_STRICT_MODE", "true"), default=True),
     )
+
+__all__ = ["AppSettings", "load_settings"]
