@@ -1,4 +1,4 @@
-"""FastAPI REST server for Healthcare AI Recommendation Chatbot."""
+"""FastAPI REST server (v1.0.0) for Healthcare AI Recommendation Chatbot."""
 
 from dataclasses import asdict
 from typing import Optional

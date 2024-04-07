@@ -70,3 +70,6 @@ Healthcare-AI-Recommendation-Chatbot/
 ├── Dockerfile
 └── .github/workflows/ci.yml
 ```
+
+---
+Release Version: `1.0.0`
